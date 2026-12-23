@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bulk Registration Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #f3f4f6;
+      color: #1f2937;
+      padding: 16px 12px 40px;
+    }
+
+    .container {
+      max-width: 480px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 20px 18px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+      color: #111827;
+      margin-bottom: 4px;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      color: #111827;
+      background-color: #f9fafb;
+      border: 1.5px solid #d1d5db;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, background-color 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: #2563eb;
+      background-color: #ffffff;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #2563eb;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-submit:active {
+      background-color: #1d4ed8;
+    }
+
+    .btn-submit:disabled {
+      background-color: #93c5fd;
+      cursor: not-allowed;
+    }
+
+    .status {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    .status.success {
+      display: block;
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .status.error {
+      display: block;
+      background-color: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Registration Form</h1>
+    <p class="subtitle">All fields are saved directly to Google Sheets</p>
+
+    <form id="bulkForm">
+      <div class="field">
+        <label for="firstName">First Name</label>
+        <input type="text" id="firstName" name="First Name" placeholder="Enter First Name" required />
+      </div>
+
+      <div class="field">
+        <label for="lastName">Last Name</label>
+        <input type="text" id="lastName" name="Last Name" placeholder="Enter Last Name" required />
+      </div>
+
+      <div class="field">
+        <label for="mobile">Mobile</label>
+        <input type="text" id="mobile" name="Mobile" placeholder="Enter Mobile Number" required />
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="text" id="email" name="Email" placeholder="Enter Email" required />
+      </div>
+
+      <div class="field">
+        <label for="caste">Caste</label>
+        <input type="text" id="caste" name="Caste" placeholder="Enter Caste" />
+      </div>
+
+      <div class="field">
+        <label for="collegeType">College Type</label>
+        <input type="text" id="collegeType" name="College Type" placeholder="Enter College Type" />
+      </div>
+
+      <div class="field">
+        <label for="collegeName">College Name</label>
+        <input type="text" id="collegeName" name="College Name" placeholder="Enter College Name" />
+      </div>
+
+      <div class="field">
+        <label for="university">University</label>
+        <input type="text" id="university" name="University" placeholder="Enter University" />
+      </div>
+
+      <div class="field">
+        <label for="district">District</label>
+        <input type="text" id="district" name="District" placeholder="Enter District" />
+      </div>
+
+      <div class="field">
+        <label for="hallTicketNo">Hall Ticket No</label>
+        <input type="text" id="hallTicketNo" name="Hall Ticket No" placeholder="Enter Hall Ticket No" />
+      </div>
+
+      <div class="field">
+        <label for="yearOfGraduation">Year of Graduation</label>
+        <input type="text" id="yearOfGraduation" name="Year of Graduation" placeholder="Enter Year of Graduation" />
+      </div>
+
+      <div class="field">
+        <label for="branch">Branch</label>
+        <input type="text" id="branch" name="Branch" placeholder="Enter Branch" />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="text" id="password" name="Password" placeholder="Enter Password" />
+      </div>
+
+      <div class="field">
+        <label for="registrationFee">Registration Fee</label>
+        <input type="text" id="registrationFee" name="Registration Fee" placeholder="Enter Registration Fee" />
+      </div>
+
+      <div class="field">
+        <label for="transactionId">Transaction Id</label>
+        <input type="text" id="transactionId" name="Transaction Id" placeholder="Enter Transaction Id" />
+      </div>
+
+      <button type="submit" id="submitBtn" class="btn-submit">Submit</button>
+      <div id="statusMsg" class="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('bulkForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const statusMsg = document.getElementById('statusMsg');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+      statusMsg.className = 'status';
+      statusMsg.textContent = '';
+
+      const formData = {};
+      const inputs = form.querySelectorAll('input[type="text"]');
+      inputs.forEach(function (input) {
+        formData[input.name] = input.value;
+      });
+
+      google.script.run
+        .withSuccessHandler(function (response) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+          if (response.status === 'success') {
+            statusMsg.className = 'status success';
+            statusMsg.textContent = response.message;
+            form.reset();
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+          } else {
+            statusMsg.className = 'status error';
+            statusMsg.textContent = response.message;
+          }
+        })
+        .withFailureHandler(function (error) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Submit';
+          statusMsg.className = 'status error';
+          statusMsg.textContent = 'Submission failed: ' + error.message;
+        })
+        .submitForm(formData);
+    });
+  </script>
+</body>
+</html>
